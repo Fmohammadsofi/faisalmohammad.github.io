@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faisal Mohammad — AI Researcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --bg2: #0f1218;
+    --bg3: #141820;
+    --border: rgba(255,255,255,0.07);
+    --text: #e8e4dc;
+    --muted: #7a7d85;
+    --accent: #c8a96e;
+    --accent2: #5b8fb9;
+    --glow: rgba(200,169,110,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Grain texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10,12,16,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(91,143,185,0.07) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 80% at 20% 80%, rgba(200,169,110,0.05) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 860px; }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(200,169,110,0.3);
+    padding: 0.35rem 0.9rem;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero-name span {
+    -webkit-text-stroke: 1px var(--accent);
+    color: transparent;
+  }
+
+  .hero-bio {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.6rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0c10;
+    border: 1px solid var(--accent);
+  }
+  .btn-primary:hover { background: transparent; color: var(--accent); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: fadeUp 1s 0.6s ease both;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 4rem; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 3rem;
+  }
+
+  .divider {
+    width: 40px;
+    height: 2px;
+    background: var(--accent);
+    margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg2); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-text p { color: var(--muted); margin-bottom: 1rem; font-size: 0.97rem; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    transition: all 0.3s;
+  }
+  .skill-item:hover { border-color: var(--accent); color: var(--text); }
+  .skill-dot {
+    width: 5px; height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { position: relative; }
+
+  .timeline { position: relative; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .timeline-item {
+    padding-left: 2.5rem;
+    padding-bottom: 3rem;
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateY(0); }
+
+  .timeline-dot {
+    position: absolute;
+    left: -4px;
+    top: 6px;
+    width: 9px; height: 9px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--glow);
+  }
+
+  .timeline-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-org {
+    font-size: 0.85rem;
+    color: var(--accent2);
+    margin-bottom: 0.9rem;
+    font-weight: 500;
+  }
+
+  .timeline-desc {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.8;
+  }
+
+  .timeline-desc ul { padding-left: 1.1rem; }
+  .timeline-desc li { margin-bottom: 0.3rem; }
+
+  /* ── PUBLICATIONS ── */
+  #publications { background: var(--bg2); }
+
+  .pub-list { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .pub-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: all 0.3s;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s, background 0.3s;
+  }
+  .pub-item.visible { opacity: 1; transform: translateY(0); }
+  .pub-item:hover { border-color: rgba(200,169,110,0.3); background: rgba(200,169,110,0.03); }
+
+  .pub-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: rgba(200,169,110,0.2);
+    line-height: 1;
+    min-width: 2rem;
+    text-align: right;
+  }
+
+  .pub-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+    line-height: 1.5;
+  }
+
+  .pub-meta {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .pub-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    margin-left: 0.5rem;
+    font-family: 'DM Mono', monospace;
+  }
+  .badge-review { background: rgba(91,143,185,0.15); color: var(--accent2); }
+  .badge-published { background: rgba(200,169,110,0.12); color: var(--accent); }
+  .badge-preprint { background: rgba(150,150,150,0.12); color: var(--muted); }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    padding: 1.8rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s, background 0.3s;
+  }
+  .project-card.visible { opacity: 1; transform: translateY(0); }
+  .project-card:hover { border-color: rgba(200,169,110,0.3); background: rgba(200,169,110,0.02); }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .project-card:hover::before { opacity: 1; }
+
+  .project-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+  }
+
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    line-height: 1.4;
+  }
+
+  .project-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--bg2); text-align: center; }
+
+  .contact-inner { max-width: 560px; margin: 0 auto; }
+
+  .contact-email {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--accent);
+    text-decoration: none;
+    display: block;
+    margin: 2rem 0;
+    transition: opacity 0.3s;
+  }
+  .contact-email:hover { opacity: 0.7; }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  .contact-link {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: all 0.3s;
+  }
+  .contact-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 1; transform: scaleY(1); }
+    50% { opacity: 0.4; transform: scaleY(0.7); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { display: none; }
+    section, #hero { padding: 5rem 2rem 4rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    footer { padding: 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">F. Mohammad</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Korea Institute of Science and Technology · 2026</div>
+    <h1 class="hero-name">Faisal<br><span>Mohammad</span></h1>
+    <p class="hero-bio">Post-Doctoral Researcher specializing in foundation models, generative AI, and deep learning — bridging energy systems, autonomous vehicles, and intelligent software engineering.</p>
+    <div class="hero-links">
+      <a href="#publications" class="btn btn-primary">View Publications</a>
+      <a href="mailto:sofifasu@gmail.com" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">// 01</div>
+  <h2 class="section-title">About</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I am a passionate AI researcher with over a decade of experience spanning smart grid energy systems, electric vehicle intelligence, autonomous driving safety, and AI-enabled software engineering.</p>
+      <p>Currently at the Korea Institute of Science and Technology, my work focuses on developing foundation models for topology optimization using diffusion models to predict optimized structural layouts under physical constraints.</p>
+      <p>I hold a Ph.D. in Computer Science and Engineering from Jeonbuk National University (2024), where my dissertation explored energy demand forecasting using Convolutional LSTM networks.</p>
+      <br>
+      <div style="display:flex;gap:2rem;font-size:0.82rem;">
+        <div>
+          <div style="color:var(--accent);font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.3rem;">Languages</div>
+          <div style="color:var(--muted)">Kashmiri · Urdu · English<br>Arabic · Korean · Turkic</div>
+        </div>
+        <div>
+          <div style="color:var(--accent);font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.3rem;">Location</div>
+          <div style="color:var(--muted)">Jeonju, Republic of Korea</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:0.8rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem;font-family:'DM Mono',monospace;">Expertise</div>
+      <div class="skills-grid">
+        <div class="skill-item"><span class="skill-dot"></span>Deep Learning</div>
+        <div class="skill-item"><span class="skill-dot"></span>Machine Learning</div>
+        <div class="skill-item"><span class="skill-dot"></span>Time Series Forecasting</div>
+        <div class="skill-item"><span class="skill-dot"></span>Data Analytics</div>
+        <div class="skill-item"><span class="skill-dot"></span>Reinforcement Learning</div>
+        <div class="skill-item"><span class="skill-dot"></span>Scheduling & Optimization</div>
+        <div class="skill-item"><span class="skill-dot"></span>Computer Vision</div>
+        <div class="skill-item"><span class="skill-dot"></span>LLM Agents</div>
+        <div class="skill-item"><span class="skill-dot"></span>Generative AI</div>
+        <div class="skill-item"><span class="skill-dot"></span>Vision Transformers</div>
+      </div>
+      <div style="margin-top:1.5rem;font-size:0.8rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.8rem;font-family:'DM Mono',monospace;">Stack</div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+        <span style="padding:0.25rem 0.6rem;border:1px solid var(--border);border-radius:2px;font-size:0.75rem;color:var(--muted);font-family:'DM Mono',monospace;">Python</span>
+        <span style="padding:0.25rem 0.6rem;border:1px solid var(--border);border-radius:2px;font-size:0.75rem;color:var(--muted);font-family:'DM Mono',monospace;">PyTorch</span>
+        <span style="padding:0.25rem 0.6rem;border:1px solid var(--border);border-radius:2px;font-size:0.75rem;color:var(--muted);font-family:'DM Mono',monospace;">TensorFlow</span>
+        <span style="padding:0.25rem 0.6rem;border:1px solid var(--border);border-radius:2px;font-size:0.75rem;color:var(--muted);font-family:'DM Mono',monospace;">Hugging Face</span>
+        <span style="padding:0.25rem 0.6rem;border:1px solid var(--border);border-radius:2px;font-size:0.75rem;color:var(--muted);font-family:'DM Mono',monospace;">Llama 2/3</span>
+        <span style="padding:0.25rem 0.6rem;border:1px solid var(--border);border-radius:2px;font-size:0.75rem;color:var(--muted);font-family:'DM Mono',monospace;">OpenCV</span>
+        <span style="padding:0.25rem 0.6rem;border:1px solid var(--border);border-radius:2px;font-size:0.75rem;color:var(--muted);font-family:'DM Mono',monospace;">MATLAB</span>
+        <span style="padding:0.25rem 0.6rem;border:1px solid var(--border);border-radius:2px;font-size:0.75rem;color:var(--muted);font-family:'DM Mono',monospace;">Keras</span>
+        <span style="padding:0.25rem 0.6rem;border:1px solid var(--border);border-radius:2px;font-size:0.75rem;color:var(--muted);font-family:'DM Mono',monospace;">CLIP/BLIP</span>
+        <span style="padding:0.25rem 0.6rem;border:1px solid var(--border);border-radius:2px;font-size:0.75rem;color:var(--muted);font-family:'DM Mono',monospace;">C/C++</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">// 02</div>
+  <h2 class="section-title">Experience</h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">2026 — Present</div>
+      <div class="timeline-role">Post-Doctoral Researcher</div>
+      <div class="timeline-org">Korea Institute of Science and Technology (KIST)</div>
+      <div class="timeline-desc">
+        <ul>
+          <li>Developing foundation models for topology optimization, leveraging diffusion models to generate and predict optimized structural layouts under physical constraints.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">2024 — 2026</div>
+      <div class="timeline-role">Post-Doctoral Researcher</div>
+      <div class="timeline-org">Jeonbuk National University</div>
+      <div class="timeline-desc">
+        <ul>
+          <li>Developed an Integrated LLM-Agent Framework for Automated Software Quality Assessment.</li>
+          <li>Built Driver Action Recognition Models using Multimodal Generative AI.</li>
+          <li>Developed Foundational LLM models for AI-enabled software systems including Just-in-Time Software Defect Prediction.</li>
+          <li>Multimodal Generative AI-based models for Semiconductor Defect Prediction.</li>
+          <li>Developed Vision Agents for Anomaly Detection.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">2020 — 2024</div>
+      <div class="timeline-role">Research Associate</div>
+      <div class="timeline-org">Jeonbuk National University</div>
+      <div class="timeline-desc">
+        <ul>
+          <li>Developed energy demand forecasting models for EV Charging stations using deep learning for smart grid energy management.</li>
+          <li>Developed EV charging/discharging scheduling algorithms using heuristic methods and Deep Reinforcement Learning to reduce peak consumption.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">2016 — 2019</div>
+      <div class="timeline-role">Research Assistant</div>
+      <div class="timeline-org">Jeonbuk National University</div>
+      <div class="timeline-desc">
+        <ul>
+          <li>Developed routing, modulation, and spectrum allocation algorithms for Elastic Optical Networks.</li>
+          <li>Built AI-based load forecasting models for smart grids (campuses, cities, households).</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="section-label">// 03</div>
+  <h2 class="section-title">Publications</h2>
+  <div class="pub-list">
+
+    <div class="pub-item">
+      <div class="pub-number">01</div>
+      <div>
+        <div class="pub-title">Efficient Vision Transformer for Mixed-Defect Classification in Semiconductor Manufacturing <span class="pub-badge badge-review">Under Review</span></div>
+        <div class="pub-meta">F. Mohammad, J.K. Kakar, D. Ryu · <em>Scientific Reports</em>, 2026</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-number">02</div>
+      <div>
+        <div class="pub-title">SAM-DAR-VL: Efficient Vision Transformer with Temporal Modeling for Real-Time Driver Action Recognition on Edge Devices <span class="pub-badge badge-review">Submitted</span></div>
+        <div class="pub-meta">F. Mohammad, D. Ryu, D.J. Lee · <em>IEEE Access</em>, 2026</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-number">03</div>
+      <div>
+        <div class="pub-title">CodeQual-Agent: An Intelligent LLM-Agent Framework for Automated Software Quality Assessment with Explainable Predictions <span class="pub-badge badge-published">Accepted</span></div>
+        <div class="pub-meta">F. Mohammad, J.K. Kakar, M. Chas, D. Ryu · <em>ICTS (ISE)</em>, 2026</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-number">04</div>
+      <div>
+        <div class="pub-title">Semiconductor Wafer Map Defect Classification with Tiny Vision Transformers <span class="pub-badge badge-preprint">Preprint</span></div>
+        <div class="pub-meta">F. Mohammad, D. Ryu · <em>TechRxiv</em>, 2025 · <a href="https://doi.org/10.36227/techrxiv.174284964.40200770/v1" style="color:var(--accent2);font-size:0.75rem;" target="_blank">DOI</a></div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-number">05</div>
+      <div>
+        <div class="pub-title">Energy Demand Load Forecasting for Electric Vehicle Charging Stations Network Based on ConvLSTM and BiConvLSTM Architectures <span class="pub-badge badge-published">Published</span></div>
+        <div class="pub-meta">F. Mohammad et al. · <em>IEEE Access</em>, vol. 11, pp. 67350–67369, 2023</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-number">06</div>
+      <div>
+        <div class="pub-title">Efficient Energy Management Based on Convolutional Long Short-Term Memory Network for Smart Power Distribution System <span class="pub-badge badge-published">Published</span></div>
+        <div class="pub-meta">F. Mohammad, M.A. Ahmed, Y.-C. Kim · <em>Energies 14(19)</em>, 2021</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-number">07</div>
+      <div>
+        <div class="pub-title">Energy Load Forecasting Model Based on Deep Neural Networks for Smart Grids <span class="pub-badge badge-published">Published</span></div>
+        <div class="pub-meta">Mohammad, F., Kim, Y.C. · <em>Int J Syst Assur Eng Manag 11</em>, 824–834, 2020</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">// 04</div>
+  <h2 class="section-title">Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-year">2024</div>
+      <div class="project-title">AI-based Multi-Security for Self-Driving Vehicles</div>
+      <div class="project-desc">Regional innovation project under the Jeonbuk Regional Innovation Platform — developing multi-layer AI security for autonomous transportation.</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-year">2024 — 2025</div>
+      <div class="project-title">Semiconductor Defect Prediction via Transformer DL</div>
+      <div class="project-desc">Head of research project funded by Hyeon-song Education and Culture Foundation. Transformer-based deep learning for semiconductor defect classification.</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-year">2022 — 2025</div>
+      <div class="project-title">Automated Software Defect Prediction for AI Systems</div>
+      <div class="project-desc">Distinguished Scientist project (NRF Korea). Automated evaluation methods for AI-enabled software systems, including just-in-time defect prediction.</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-year">2021 — 2024</div>
+      <div class="project-title">AI-Enabled Next-Gen Energy Management in Smart Grids</div>
+      <div class="project-desc">Developed deep learning models for energy demand forecasting and intelligent energy management at the grid scale.</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-year">2017 — 2021</div>
+      <div class="project-title">EV Scheduling for Peak Load Minimization</div>
+      <div class="project-desc">Algorithms to minimize daily electricity peak load and charging cost for electric vehicle fleets using heuristic and RL methods.</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-year">2016 — 2017</div>
+      <div class="project-title">IP over Elastic Optical Networks</div>
+      <div class="project-desc">Routing, modulation, and spectrum allocation strategies to reduce fragmentation and improve bandwidth utilization in elastic optical networks.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label" style="text-align:center">// 05</div>
+    <h2 class="section-title" style="text-align:center">Get in Touch</h2>
+    <p style="color:var(--muted);font-size:0.95rem;">Open to collaborations, research discussions, and new opportunities in AI and machine learning.</p>
+    <a href="mailto:sofifasu@gmail.com" class="contact-email">sofifasu@gmail.com</a>
+    <p style="color:var(--muted);font-size:0.82rem;margin-bottom:0.5rem;">+82-10-3239-0786 · Jeonju, Republic of Korea</p>
+    <div class="contact-links">
+      <a href="https://www.researchgate.net" target="_blank" class="contact-link">ResearchGate</a>
+      <a href="https://www.linkedin.com" target="_blank" class="contact-link">LinkedIn</a>
+      <a href="https://scholar.google.com" target="_blank" class="contact-link">Google Scholar</a>
+      <a href="https://github.com" target="_blank" class="contact-link">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Faisal Mohammad</span>
+  <span>Korea Institute of Science and Technology</span>
+</footer>
+
+<script>
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.timeline-item, .pub-item, .project-card').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
